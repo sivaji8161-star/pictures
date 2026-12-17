@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #071b16, #123d2b, #071b16);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 600px;
+    padding: 40px 20px;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 35px rgba(255,215,0,0.2);
+    z-index: 2;
+}
+
+.tree {
+    font-size: 85px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    color: #ffdf70;
+    font-size: clamp(35px, 9vw, 60px);
+    margin: 15px 0;
+    text-shadow: 0 0 20px gold;
+    animation: glow 2s infinite alternate;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+button {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffca28;
+    color: #222;
+    transform: scale(1.08);
+}
+
+.footer {
+    margin-top: 25px;
+    color: #ffe7a0;
+    font-size: 14px;
+}
+
+/* Falling snow */
+.snow {
+    position: absolute;
+    top: -10px;
+    color: white;
+    font-size: 15px;
+    animation: fall linear infinite;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px #ff9800, 0 0 45px gold; }
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 9px;
+    height: 13px;
+    top: -20px;
+    animation: confettiFall 4s linear forwards;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 480px) {
+    .container {
+        padding: 30px 15px;
+    }
+
+    .tree { font-size: 65px; }
+
+    p { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="tree">🎄</div>
+
+    <h1>Merry Christmas THANGACHI❤️!</h1>
+    <h1>my photo</p>
+         <img src="photo.jpg" width="300" height="250">
+
+    <p>   
+        🎅 May your Christmas be filled with love,
+        laughter, happiness and beautiful memories.
+    </p>
+
+    <p>
+        ✨ Wishing you peace, joy and endless blessings
+        this Christmas season! ❤️
+    </p>
+
+    <button onclick="celebrate()">
+        🎉 Celebrate Christmas
+    </button>
+
+    <div class="footer">
+        Made with ❤️ & Christmas Magic
+    </div>
+</div>
+
+<script>
+// Falling snow animation
+function createSnow() {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.animationDuration = (3 + Math.random() * 5) + "s";
+    snow.style.opacity = Math.random();
+    snow.style.fontSize = (10 + Math.random() * 20) + "px";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => snow.remove(), 8000);
+}
+
+setInterval(createSnow, 150);
+
+// Confetti animation
+function celebrate() {
+    for (let i = 0; i < 150; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            ["#ff0000", "#ffd700", "#00ff99",
+             "#00ccff", "#ff69b4"][Math.floor(Math.random() * 5)];
+
+        confetti.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        confetti.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 5500);
+    }
+}
+
+// Automatic Christmas celebration
+celebrate();
+</script>
+
+</body>
+</html>
